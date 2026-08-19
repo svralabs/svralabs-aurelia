@@ -1,0 +1,11 @@
+# dependencies
+node_modules
+dist
+.env
+*.log
+.vite
+*.local
+.DS_Store
+coverage
+.vercel
+.netlify
