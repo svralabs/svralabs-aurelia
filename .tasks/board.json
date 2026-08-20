@@ -1,0 +1,13 @@
+{
+  "project_name": "svralabs-aurelia",
+  "status": "ACTIVE",
+  "tickets": [
+    {
+      "id": "TASK-006",
+      "title": "Implement search query parameter and filter state sync",
+      "description": "Sync search queries in Aurelia with URL search params and reactive list filtering.",
+      "status": "QUEUED",
+      "priority": "HIGH"
+    }
+  ]
+}
