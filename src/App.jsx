@@ -1,33 +1,200 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import AureliaWhereTheHorizonSlowsDown from './pages/AureliaWhereTheHorizonSlowsDown';
-import AureliaJourneyIntoTheStillness from './pages/AureliaJourneyIntoTheStillness';
+import React from 'react'
+import { ArrowUpRight, Sun, Compass, ChevronRight, ArrowRight } from 'lucide-react'
+
+const IMG = {
+  hero: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDUv7ebbxz3t91wDdvFLxTOS3mad1tCsHzgfSkVnOVr8bYRtWx8tMRCWsYTo03rua9Tam_Fd41D2fWa0GEYgFf_jMUK4MGC60HsxetwCM25mvoU_-EhW-tkDoKPH21fCz8izV272mUOQsFdX87mwCQrtH0ufHCni8JKq_htmXc2_mXFyruPPoXhJhfxkARPGidBj107R2JebeId05mbFIUh6ZBWJBpbY4ykmNkAT2-aiknOQejP8f4kmA',
+  oman: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5M510KITpGSQ6ieQobNGHKP_UVlCUbOF3wxZ_kUfVjfNrDmNyUhKCqxkhvWbxisybB1JUq_BxhFDgcIBMelg2dUGPe89a6yxhAiTw7Fhc935fWWyuHwV2tyzhVAWeC7tqYETq8CjbviGD5OGrCrt8UGCGrLcoWcJT6Br25WnA2Nn1e_FExF3f4T6iC7TJhiqw-3uqhHVPnHqO3hgCoquqHAzTTGaCA9xqzowdbnv7mqq1hlHqAnKNuw',
+  arizona: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCYH4QppMWQfhWhH-tf26SxzvDuTkWVtmeMKg9ERYEb3V-C6Y2nZliV_99sKbnfzdhyZ5WS4ObhK9j06cuKzVOlwfHL3Y_Tduzz-9jN4hHdVoGtU10NTemb2iO1TVed0l-x9lgdMVoI-zmm5i-BJ9518CfuOgXyhc2X3myStWZT6Y1K9Te0-gpU_x0Bl46o0G-3xiim9Yvo64oqKm8OtUNYuNgSDmEjy3loXUDRTuSpZvcKWyes9t1hiA',
+  jordan: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCmUOeztVIWzsuOuliGSvxg37a3sureihl1pmuKoOdRpJkX4L_CkPZrhQVpLzQtYAjK9LaU3892Z7OT_nPolmbsZMO762MLCm6jvK3HbdxMf-zMq8TNwzT-mLdsUBVrMX5Q0lTnoQ4v197ZWkdHoc-acUJxvFpHWcg2wpo0ba7C5J4LhsUnuJOywGTGo6QUHQ8MbGe1h33CvY9Il6iRSPpqyZOaGpvqhLABtiEeZxW8XPovmffhPWZoUw',
+}
+
+const RETREATS = [
+  { img: IMG.oman, tag: 'Solitude', title: 'The Empty Quarter, Oman', desc: 'Wander through ancient sands in the quietest place on Earth.' },
+  { img: IMG.arizona, tag: 'Wellness', title: 'Sonoran Sanctuary, Arizona', desc: 'Holistic restoration amidst the iconic Saguaro silhouettes.' },
+  { img: IMG.jordan, tag: 'Heritage', title: 'Wadi Rum Escape, Jordan', desc: 'Red sands and Bedouin hospitality in a Martian landscape.' },
+]
+
+const FOOTER_COLS = [
+  { title: 'Discovery', links: ['Journeys', 'Retreats', 'Private Hire'] },
+  { title: 'Journal', links: ['Field Notes', 'Artist Residency', 'Slow Living'] },
+  { title: 'Contact', links: ['Enquire', 'Instagram', 'Press'] },
+]
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
-        {/* Navigation Header for Multi-Screen Stitch Pages */}
-        <header className="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
-            <span className="font-bold text-sm tracking-wide text-white capitalize">aurelia</span>
-          </div>
-          <nav className="flex items-center space-x-2 overflow-x-auto py-1">
-            <Link to="/" className="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition">Aurelia Where The Horizon Slows Down</Link>
-            <Link to="/aurelia-journey-into-the-stillness" className="px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-white/10 transition">Aurelia Journey Into The Stillness</Link>
-          </nav>
-        </header>
+    <main className="min-h-screen">
+      {/* Hero */}
+      <div className="w-full h-screen flex items-center justify-center p-3 md:p-5">
+        <section className="relative w-full max-w-[1536px] h-full rounded-[1.5rem] md:rounded-[3rem] overflow-hidden flex flex-col items-center group shadow-2xl shadow-stone-400/20">
+          <img
+            alt="Golden sand dunes at sunset representing a slow desert escape"
+            className="absolute inset-0 w-full h-full object-cover object-center z-0 scale-105 group-hover:scale-100 transition-transform duration-[3s] ease-out"
+            src={IMG.hero}
+          />
+          <div className="absolute inset-0 z-[5]" style={{ background: 'linear-gradient(180deg, rgba(59,38,20,0.2) 0%, rgba(40,24,12,0.1) 50%, rgba(30,17,8,0.55) 100%)' }} />
+          <div className="relative z-10 w-full h-full flex flex-col items-center">
+            {/* Nav */}
+            <nav className="flex items-center justify-between py-6 px-6 md:px-10 w-full">
+              <span className="display-font text-2xl tracking-tight text-[#FFF9F0]">Aurelia</span>
+              <ul className="hidden md:flex items-center gap-10 text-[#FFF9F0]/80 text-sm tracking-wide">
+                {['Journeys', 'Retreats', 'Journal'].map((l) => (
+                  <li key={l} className="cursor-pointer hover:text-white transition-colors">{l}</li>
+                ))}
+              </ul>
+              <button className="btn-hover flex items-center rounded-full pl-5 pr-2 py-1.5 gap-3 text-sm font-medium" style={{ backgroundColor: 'rgba(255,249,240,0.92)', color: 'var(--color-heading)' }}>
+                <span>Enquire</span>
+                <div className="p-1.5 rounded-full flex items-center justify-center bg-[#3B2E22]/10">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </button>
+            </nav>
 
-        {/* Dynamic Routed Pages */}
-        <main className="flex-1 w-full">
-          <Routes>
-          <Route path="/" element={<AureliaWhereTheHorizonSlowsDown />} />
-          <Route path="/aurelia-journey-into-the-stillness" element={<AureliaJourneyIntoTheStillness />} />
-          <Route path="*" element={<AureliaWhereTheHorizonSlowsDown />} />
-          </Routes>
-        </main>
+            {/* Hero text */}
+            <div className="w-full flex flex-col items-center pt-16 md:pt-24 px-6 text-center max-w-4xl">
+              <div className="anim-badge flex items-center gap-2 px-4 py-2 rounded-full mb-6 w-fit" style={{ backgroundColor: 'rgba(255,249,240,0.15)', backdropFilter: 'blur(12px)', border: '1px solid var(--color-border)' }}>
+                <Sun className="w-4 h-4 text-[#FFF9F0]" />
+                <span className="text-[11px] uppercase tracking-widest font-medium text-[#FFF9F0]">Handpicked desert stays</span>
+              </div>
+              <h1 className="anim-h1 display-font text-5xl sm:text-6xl md:text-7xl lg:text-[88px] mb-6 tracking-tight leading-[1.02] text-[#FFF9F0]">
+                Where the horizon<br className="hidden sm:block" /> slows down
+              </h1>
+              <p className="anim-p text-base md:text-lg leading-relaxed max-w-xl text-[#FFF9F0]/80 font-light">
+                Private camps, dune retreats and quiet journeys across the world&apos;s most striking deserts —
+                planned around your pace, not a schedule.
+              </p>
+            </div>
+
+            {/* Stats card */}
+            <div className="anim-right absolute bottom-32 left-6 right-auto md:right-8 md:left-auto md:bottom-8 lg:bottom-12 lg:right-12 p-5 md:p-6 rounded-[1.8rem] flex flex-col gap-4 min-w-[180px] w-fit" style={{ backgroundColor: 'var(--color-card-glass)', backdropFilter: 'blur(24px)', border: '1px solid var(--color-border)' }}>
+              <div className="flex flex-col">
+                <span className="display-font text-3xl md:text-4xl text-[#FFF9F0]">27</span>
+                <span className="text-[11px] uppercase tracking-[0.15em] text-[#FFF9F0]/70 font-medium">Camps Worldwide</span>
+              </div>
+              <button className="btn-hover flex items-center rounded-full pl-2 pr-5 py-2 gap-3 self-start" style={{ backgroundColor: 'rgba(255,249,240,0.95)', color: 'var(--color-heading)' }}>
+                <div className="p-1.5 rounded-full flex items-center justify-center bg-[#3B2E22]/10">
+                  <Compass className="w-4 h-4" />
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-wider">View map</span>
+              </button>
+            </div>
+
+            {/* Bottom-left notch */}
+            <div className="anim-corner absolute bottom-0 left-0 p-5 pt-8 pr-10 md:p-8 md:pt-10 md:pr-16 rounded-tr-[2.5rem] md:rounded-tr-[4rem] flex items-center gap-5 md:gap-8" style={{ backgroundColor: 'var(--color-bg)' }}>
+              <div className="absolute -top-[2.5rem] md:-top-[4rem] left-0 w-[2.5rem] md:w-[4rem] h-[2.5rem] md:h-[4rem] pointer-events-none">
+                <svg fill="none" height="100%" viewBox="0 0 64 64" width="100%" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 64V0C0 35.3462 28.6538 64 64 64H0Z" fill="#F5F1E8" />
+                </svg>
+              </div>
+              <div className="absolute bottom-0 -right-[2.5rem] md:-right-[4rem] w-[2.5rem] md:w-[4rem] h-[2.5rem] md:h-[4rem] pointer-events-none">
+                <svg fill="none" height="100%" viewBox="0 0 64 64" width="100%" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 64H64C28.6538 64 0 35.3462 0 0V64Z" fill="#F5F1E8" />
+                </svg>
+              </div>
+              <div className="w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center bg-[#3B2E22]/5 border border-[#3B2E22]/10">
+                <ArrowUpRight className="w-6 h-6" style={{ color: 'var(--color-accent)' }} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-lg md:text-xl font-medium" style={{ color: 'var(--color-heading)' }}>Journal</span>
+                <div className="flex items-center gap-1.5 cursor-pointer group/link" style={{ color: 'var(--color-gold)' }}>
+                  <span className="text-xs md:text-sm font-medium">Read the field notes</span>
+                  <ChevronRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </BrowserRouter>
-  );
+
+      {/* Featured Retreats */}
+      <section className="py-24 md:py-32 px-6 md:px-10 max-w-[1536px] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="max-w-2xl">
+            <span className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-4 block" style={{ color: 'var(--color-accent)' }}>Curated Sanctuaries</span>
+            <h2 className="display-font text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight" style={{ color: 'var(--color-heading)' }}>
+              Exceptional stays for the intentional traveler
+            </h2>
+          </div>
+          <div className="flex items-center gap-4 group cursor-pointer">
+            <span className="text-sm font-medium border-b border-stone-300 pb-1" style={{ color: 'var(--color-heading)' }}>Explore all retreats</span>
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" style={{ color: 'var(--color-heading)' }} />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {RETREATS.map((r) => (
+            <div key={r.title} className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-xl shadow-stone-200/50">
+              <img alt={r.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src={r.img} />
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-8">
+                <div className="p-6 rounded-[2rem] backdrop-blur-xl border border-white/20 flex flex-col gap-2" style={{ backgroundColor: 'var(--color-card-glass-strong)' }}>
+                  <span className="text-[10px] uppercase tracking-widest font-semibold" style={{ color: 'var(--color-accent)' }}>{r.tag}</span>
+                  <h3 className="display-font text-2xl text-[#3B2E22]">{r.title}</h3>
+                  <p className="text-xs leading-relaxed text-[#3B2E22]/70">{r.desc}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Philosophy */}
+      <section className="bg-stone-50 py-32 px-6 md:px-10 overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+          <div className="w-12 h-[1px] mb-12" style={{ backgroundColor: 'var(--color-accent)' }} />
+          <h2 className="display-font text-3xl md:text-5xl lg:text-6xl leading-tight mb-16" style={{ color: 'var(--color-heading)' }}>
+            &quot;The desert is a place of <span style={{ color: 'var(--color-accent)' }}>subtraction</span>, where
+            everything that is not essential falls away until only the <span className="italic">horizon</span>{' '}
+            remains.&quot;
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-left max-w-3xl">
+            <p className="text-base md:text-lg leading-relaxed opacity-80">
+              At Aurelia, we believe travel shouldn&apos;t be about the number of destinations visited, but the depth
+              of the presence found. We curate journeys that prioritize stillness over schedules and connection over
+              checklists.
+            </p>
+            <p className="text-base md:text-lg leading-relaxed opacity-80">
+              Our philosophy of <span className="font-semibold" style={{ color: 'var(--color-accent)' }}>slow travel</span>{' '}
+              invites you to linger. To watch the light change across a dune for three hours. To listen to the silence
+              of a desert night. To truly arrive.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="pt-24 pb-12 px-6 md:px-10 max-w-[1536px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+          <div className="lg:col-span-5 flex flex-col gap-8">
+            <span className="display-font text-3xl tracking-tight" style={{ color: 'var(--color-heading)' }}>Aurelia</span>
+            <p className="max-w-sm text-sm leading-relaxed opacity-70">
+              Receive our seasonal field notes on quiet places and the art of slowing down. No noise, just inspiration.
+            </p>
+            <form className="flex gap-2 max-w-md">
+              <input className="flex-1 bg-white/50 border border-stone-200 rounded-full px-6 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#C1652F]/30 placeholder:text-stone-400 backdrop-blur-sm" placeholder="Your email address" type="email" />
+              <button className="bg-[#3B2E22] text-[#F5F1E8] px-6 py-3 rounded-full text-sm font-medium btn-hover">Join</button>
+            </form>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8">
+            {FOOTER_COLS.map((col) => (
+              <div key={col.title} className="flex flex-col gap-5">
+                <span className="text-[10px] uppercase tracking-widest font-bold opacity-40">{col.title}</span>
+                <ul className="flex flex-col gap-3 text-sm font-medium" style={{ color: 'var(--color-heading)' }}>
+                  {col.links.map((l) => (
+                    <li key={l} className="hover:text-[#C1652F] cursor-pointer transition-colors">{l}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col md:flex-row items-center justify-between pt-12 border-t border-stone-200 gap-6">
+          <span className="text-[10px] uppercase tracking-widest font-medium opacity-40">© 2024 Aurelia Travel Group</span>
+          <div className="flex items-center gap-8">
+            {['Privacy', 'Terms', 'Cookies'].map((l) => (
+              <span key={l} className="text-[10px] uppercase tracking-widest font-medium opacity-40 hover:opacity-100 cursor-pointer transition-opacity">{l}</span>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </main>
+  )
 }
